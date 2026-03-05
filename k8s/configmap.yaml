@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-config
+data:
+  ADDR: ":8080"
+  ALLOW_ORIGINS: "https://YOUR_DOMAIN"
+  # Point these to the mounted /data folder (recommended) OR keep defaults if baked into image.
+  ITEMS_XLSX: "/data/items.xlsx"
+  KITS_XLSX: "/data/kits.xlsx"
+  RULES_JSON: "/data/rules.json"
+  SYNONYMS_JSON: "/data/synonyms.json"
+  TITLE_BOOST: "2"
+  MIN_SCORE: "0.15"
+  NGRAM_MIN: "2"
+  NGRAM_MAX: "3"
+  REQUEST_TIMEOUT_MS: "8000"

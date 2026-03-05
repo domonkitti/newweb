@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# next build
+.next/
+frontend/.next/
+
+# go build
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# logs
+*.log
+
+# # env
+# .env
+# .env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Excel / data files (เลือกแบบที่ต้องการ)
+*.xlsx
+
+# node
+**/node_modules/
+**/.next/

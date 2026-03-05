@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-api
+  template:
+    metadata:
+      labels:
+        app: search-api
+    spec:
+      containers:
+        - name: api
+          image: YOUR_REGISTRY/search-api:TAG
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: search-config
+          # Liveness/readiness use existing endpoints
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20
+
+          # --- Recommended: mount data so you can update Excel/JSON without rebuilding images ---
+          # volumeMounts:
+          #   - name: data
+          #     mountPath: /data
+          #     readOnly: true
+
+      # volumes:
+      #   - name: data
+      #     persistentVolumeClaim:
+      #       claimName: search-data
